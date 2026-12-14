@@ -94,7 +94,7 @@ Lighthouse 13.6.0 запускался на production-сборке `next start`
 
 **Проверки.** `typecheck`, ESLint, Prettier — чисто; **476/476 Vitest**, **131/131 Playwright**; production build успешен; образ собран, контейнер healthy; `prisma validate`/`generate` в составе сборки. Публичный деплой P8 не выполнялся.
 
-**Следы работы.** [План](DEVELOPMENT_PLAN.md), [трассировка](TRACEABILITY.md), [отчёт о качестве](submission/quality-report.md), [README](../README.md), [`Dockerfile`](../Dockerfile), [`src/app/api/health/route.ts`](../src/app/api/health/route.ts). Коммиты: `21f6c51` (ленивый Блик), `83ab2c3` (Docker и health), `ef04147` (MIT); документация — отдельным коммитом.
+**Следы работы.** [План](DEVELOPMENT_PLAN.md), [трассировка](TRACEABILITY.md), [отчёт о качестве](submission/quality-report.md), [README](../README.md), [`Dockerfile`](../Dockerfile), [`src/app/api/health/route.ts`](../src/app/api/health/route.ts). Коммиты: `f4fd079` (ленивый Блик), `601077c` (Docker и health), `2dcae01` (MIT); документация — отдельным коммитом.
 
 ## Как вести
 
@@ -186,10 +186,10 @@ Lighthouse 13.6.0 запускался на production-сборке `next start`
 | 22.11.2026    | `V4-FIX-001`: P7, axe/Lighthouse и `BE-005`                                            | DeepSeek V4.1 Flash 1017        | `98f0776`, `abe2dc4`, `d3329ef`, `c289dcd`, `e12e6c2`            | 0 — без делегирования                                                             | 2        | да · 420 / 124 · axe 13/13 · keyboard 13/13 |
 | 22.11.2026    | `P10-IDEA-02`–`P10-IDEA-04`: QR, прогноз, `.ics`                                       | DeepSeek V4.1 Flash 1017        | `38aee52`, `cb20305`, `2dd7430`, `e5f199f`, `3a19e0a`            | 16: 6 × `explore`, 9 × `executor`, 1 × docs; две волны                            | 2        | да · 468 / 40 целевых · build               |
 | 22.11.2026    | `P9-AI-FIX-01`: Блик с реальным провайдером                                            | DeepSeek V4.1 Flash 1017        | `45c804c`                                                        | 0 — без делегирования                                                             | 1        | да · 5/5 `ai-provider` · typecheck · lint   |
-| 22.11.2026    | `P10-QA-03/04`, `P10-OPS-02`, `P10-REPO-02`: ленивый Блик, Docker, health, MIT, Orca   | DeepSeek V4.1 Flash 1017 (high) | `21f6c51`, `83ab2c3`, `ef04147`                                  | 2 × `executor` параллельно: ленивый Блик; Docker/health/LICENSE                   | 2        | да · 476 / 131 · Docker · Orca 50.3         |
-| 22.11.2026    | `P10-VAL-02`: метрики маршрутов и позиционирование                                     | DeepSeek V4.1 Flash 1017        | `7ed3620`                                                        | 0 — без делегирования                                                             | 1        | док. · prettier · ссылки                    |
-| 22.11.2026    | `P10-EVID-02`: AI eval, дословные промпты, журнал запусков и синхронизация `ai-errors` | DeepSeek V4.1 Flash 1017        | `f5a5e8b`                                                        | 0 — без делегирования                                                             | 1        | `ai:eval` · 14/15 · 486/486 Vitest · build  |
-| 22.11.2026    | `P10-AI-03`: безопасный Markdown в ответе Блика                                        | DeepSeek V4.1 Flash 1017        | `57062ff`                                                        | 0 — без делегирования                                                             | 1        | 10/10 unit · typecheck · ESLint · build     |
+| 22.11.2026    | `P10-QA-03/04`, `P10-OPS-02`, `P10-REPO-02`: ленивый Блик, Docker, health, MIT, Orca   | DeepSeek V4.1 Flash 1017 (high) | `f4fd079`, `601077c`, `2dcae01`                                  | 2 × `executor` параллельно: ленивый Блик; Docker/health/LICENSE                   | 2        | да · 476 / 131 · Docker · Orca 50.3         |
+| 22.11.2026    | `P10-VAL-02`: метрики маршрутов и позиционирование                                     | DeepSeek V4.1 Flash 1017        | `22c2fff`                                                        | 0 — без делегирования                                                             | 1        | док. · prettier · ссылки                    |
+| 22.11.2026    | `P10-EVID-02`: AI eval, дословные промпты, журнал запусков и синхронизация `ai-errors` | DeepSeek V4.1 Flash 1017        | `ae27a5a`                                                        | 0 — без делегирования                                                             | 1        | `ai:eval` · 14/15 · 486/486 Vitest · build  |
+| 22.11.2026    | `P10-AI-03`: безопасный Markdown в ответе Блика                                        | DeepSeek V4.1 Flash 1017        | `55b3d23`                                                        | 0 — без делегирования                                                             | 1        | 10/10 unit · typecheck · ESLint · build     |
 
 Как читать колонки:
 
@@ -1034,7 +1034,7 @@ Lighthouse 13.6.0 запускался на production-сборке `next start`
 
 ## 22.11.2026 — `P10-VAL-02`: метрики маршрутов и позиционирование
 
-**Запрос и среда.** «Собери сравнение „как сейчас / как в кабинете“ в трёх измеримых величинах и сформулируй позиционирование „деканат, который сам приходит к студенту“». Ветка `feat/score-evidence`, рабочее дерево от `065be6c`; код не менялся.
+**Запрос и среда.** «Собери сравнение „как сейчас / как в кабинете“ в трёх измеримых величинах и сформулируй позиционирование „деканат, который сам приходит к студенту“». Ветка `feat/score-evidence`, рабочее дерево от `0c48936`; код не менялся.
 
 **Что сделано.** Добавлен [`validation.md`](validation.md) в статусе «Черновик»: проблема простыми словами, метод сравнения маршрутов, таблица трёх метрик, решения, которые они поддерживают, и ограничения. В PRD добавлен § 4.1, в `submission/ai-process.md` — § 2.1; оба раздела связывают `Ф-00`/`Ф-04`/`Ф-06` и `US-01`/`US-06`–`US-08`/`US-12` и не вводят новых функций.
 
